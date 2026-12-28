@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhận diện chữ số viết tay MNIST — Demo 4 mô hình AI</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- ONNX Runtime Web chạy trực tiếp trên trình duyệt (không cần backend Python) -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>NHẬN DIỆN CHỮ SỐ VIẾT TAY MNIST (0–9)</h1>
+        <p>Chạy trực tiếp trên trình duyệt bằng ONNX Runtime Web • So sánh MLP, Baseline CNN, Improved CNN &amp; Mini-ResNet + GAP</p>
+      </div>
+      <span id="status-badge" class="status-badge loading">Đang tải mô hình...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="workspace-grid">
+      <!-- CỘT TRÁI: VÙNG VẼ & ĐIỀU KHIỂN -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Bảng vẽ chữ số</h2>
+          <span class="hint">Vẽ bằng chuột hoặc chạm tay</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="draw-canvas" width="280" height="280" aria-label="Bảng vẽ chữ số"></canvas>
+        </div>
+
+        <div class="control-row">
+          <label for="brush-size">Độ dày nét:</label>
+          <input id="brush-size" type="range" min="10" max="30" step="1" value="20" />
+          <span id="brush-value" class="mono-val">20 px</span>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="auto-predict" type="checkbox" checked />
+          <span>Tự nhận diện ngay khi nhả chuột / thả tay</span>
+        </label>
+
+        <div class="btn-group">
+          <button id="btn-predict" class="btn btn-primary" type="button">Nhận diện</button>
+          <button id="btn-clear" class="btn btn-danger" type="button">Xóa bảng</button>
+        </div>
+
+        <label class="btn btn-secondary file-btn" for="file-input">
+          Tải ảnh chữ số từ máy (PNG / JPG / BMP / WEBP)
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/bmp,image/webp" hidden />
+        </label>
+
+        <div class="select-block">
+          <label for="model-select">Mô hình hiển thị chính:</label>
+          <select id="model-select"></select>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: KẾT QUẢ & BIỂU ĐỒ -->
+      <div class="right-col">
+        <div class="card result-card">
+          <div class="result-main">
+            <span class="eyebrow">Kết quả dự đoán</span>
+            <div id="pred-digit" class="pred-digit">—</div>
+            <div id="pred-conf" class="pred-conf">Hãy vẽ một chữ số từ 0 đến 9 hoặc tải ảnh lên.</div>
+            <div id="low-conf-warning" class="warning-pill hidden">
+              ⚠ Nét vẽ chưa rõ (độ tin cậy &lt; 60%), hãy thử viết lại!
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <span class="eyebrow center">Đầu vào 28×28</span>
+            <canvas id="preview-canvas" width="28" height="28" aria-label="Ảnh đầu vào 28x28 sau tiền xử lý"></canvas>
+            <span class="tiny-note">Đã căn giữa trọng tâm</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Phân bố xác suất dự đoán (0–9)</h2>
+          <div id="prob-bars" class="prob-bars"></div>
+        </div>
+
+        <div class="card">
+          <h2>So sánh nhanh cả 4 mô hình trên ảnh hiện tại</h2>
+          <div class="table-scroll">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Mô hình</th>
+                  <th>Test Acc</th>
+                  <th>Tham số</th>
+                  <th>Dự đoán</th>
+                </tr>
+              </thead>
+              <tbody id="cmp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Học phần <strong>Nhận dạng mẫu</strong> — Trường Đại học Thủy Lợi •
+        Mã nguồn: <a href="https://github.com/AnhMinh0102/Handwritten-Digit-Recognition-Using-Deep-Learning-on-MNIST" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

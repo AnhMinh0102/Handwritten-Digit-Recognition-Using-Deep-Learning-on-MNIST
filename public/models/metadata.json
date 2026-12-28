@@ -1,0 +1,65 @@
+{
+  "image_size": [
+    28,
+    28
+  ],
+  "mnist_mean": 0.1307,
+  "mnist_std": 0.3081,
+  "num_classes": 10,
+  "default_model": "improved_cnn",
+  "opset_version": 17,
+  "models": [
+    {
+      "id": "mlp",
+      "display_name": "MLP (Baseline)",
+      "path": "./models/mlp.onnx",
+      "num_params": 235146,
+      "size_kb": 919.6,
+      "test_acc": 0.9797,
+      "macro_f1": 0.979509,
+      "num_errors": 203,
+      "test_loss": 0.093054,
+      "use_augmentation": false,
+      "label_smoothing": 0.0
+    },
+    {
+      "id": "baseline_cnn",
+      "display_name": "Baseline CNN",
+      "path": "./models/baseline_cnn.onnx",
+      "num_params": 206922,
+      "size_kb": 810.3,
+      "test_acc": 0.9893,
+      "macro_f1": 0.98922,
+      "num_errors": 107,
+      "test_loss": 0.031777,
+      "use_augmentation": false,
+      "label_smoothing": 0.0
+    },
+    {
+      "id": "improved_cnn",
+      "display_name": "Improved CNN",
+      "path": "./models/improved_cnn.onnx",
+      "num_params": 871082,
+      "size_kb": 3407.1,
+      "test_acc": 0.9968,
+      "macro_f1": 0.996775,
+      "num_errors": 32,
+      "test_loss": 0.00873,
+      "use_augmentation": true,
+      "label_smoothing": 0.0
+    },
+    {
+      "id": "resnet_gap",
+      "display_name": "Mini-ResNet + GAP",
+      "path": "./models/resnet_gap.onnx",
+      "num_params": 222570,
+      "size_kb": 871.0,
+      "test_acc": 0.9957,
+      "macro_f1": 0.995675,
+      "num_errors": 43,
+      "test_loss": 0.043307,
+      "use_augmentation": true,
+      "label_smoothing": 0.05
+    }
+  ]
+}

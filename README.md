@@ -115,3 +115,17 @@ Tính năng của ứng dụng:
 - Tải ảnh chữ số từ máy (PNG/JPG/BMP/WEBP, tự đảo màu nếu nền sáng và căn giữa về `28×28`).
 - Chuyển đổi và so sánh trực tiếp kết quả dự đoán của cả 4 mô hình (`MLP`, `Baseline CNN`, `Improved CNN`, `Mini-ResNet + GAP`).
 - Hiển thị ảnh đầu vào `28×28` sau tiền xử lý, **bản đồ nhiệt Grad-CAM**, cảnh báo khi độ tin cậy `< 60%` và biểu đồ phân bố xác suất `0–9`.
+
+## 7. Phiên bản Web & Deploy lên Vercel (ONNX Runtime Web)
+
+Do giao diện Tkinter chỉ chạy Desktop và `torch+cu124` vượt giới hạn bundle Serverless của Vercel, dự án đã cung cấp sẵn phiên bản **Web thuần trình duyệt (không cần backend Python)** trong thư mục `public/`:
+
+```powershell
+# Xuất lại 4 mô hình .pth sang public/models/*.onnx (tổng ~5.87 MB)
+.\.venv\Scripts\python.exe -m src.export_onnx
+
+# Chạy thử cục bộ phiên bản web
+.\.venv\Scripts\python.exe -m http.server 8000 --directory public
+```
+
+Cấu hình `vercel.json` đã thiết lập sẵn `outputDirectory: "public"` và bỏ qua bước build Python, nên khi kết nối GitHub repo với Vercel chỉ cần nhấn **Deploy** là chạy ngay.
