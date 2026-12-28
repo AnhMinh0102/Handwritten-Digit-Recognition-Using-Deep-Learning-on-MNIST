@@ -1,0 +1,29 @@
+# Môi trường ảo Python
+.venv/
+venv/
+env/
+
+# Bộ nhớ đệm Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Dữ liệu MNIST thô (Torchvision tự động tải lại khi chạy)
+data/raw/*
+!data/raw/.gitkeep
+
+# Giữ lại chỉ số chia tập, trọng số, biểu đồ và log để tái lập & chạy demo ngay
+!data/processed/split_indices.npz
+!outputs/checkpoints/*.pth
+!outputs/figures/*.png
+!outputs/logs/*.csv
+!outputs/logs/*.json
+
+# Tệp tạm Microsoft Word / IDE / OS
+~$*.docx
+~$*.xlsx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

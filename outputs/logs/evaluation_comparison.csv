@@ -1,0 +1,5 @@
+model_name,display_name,num_params,epochs,use_augmentation,best_epoch,best_val_acc,test_loss,test_acc,macro_precision,macro_recall,macro_f1,num_errors,total_time_sec,top_confusions,checkpoint_path
+mlp,MLP (Baseline),235146,12,False,11,0.978333,0.093054,0.9797,0.979602,0.979486,0.979509,203,182.85,4->9 (16); 9->4 (12); 5->6 (8); 8->9 (7); 7->9 (7),C:\NAMinh\NDM\outputs\checkpoints\mlp_best.pth
+baseline_cnn,Baseline CNN,206922,12,False,5,0.987833,0.031777,0.9893,0.989351,0.989131,0.98922,107,262.0,5->3 (12); 7->2 (8); 4->9 (8); 2->7 (6); 9->7 (5),C:\NAMinh\NDM\outputs\checkpoints\baseline_cnn_best.pth
+improved_cnn,Improved CNN,871082,15,True,15,0.995,0.00873,0.9968,0.996815,0.996738,0.996775,32,380.28,5->3 (4); 9->4 (3); 8->3 (2); 7->1 (2); 6->0 (2),C:\NAMinh\NDM\outputs\checkpoints\improved_cnn_best.pth
+resnet_gap,Mini-ResNet + GAP,222570,15,True,11,0.994667,0.043307,0.9957,0.995724,0.995632,0.995675,43,386.69,4->9 (7); 5->3 (6); 2->7 (3); 9->4 (2); 7->2 (2),C:\NAMinh\NDM\outputs\checkpoints\resnet_gap_best.pth
